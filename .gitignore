@@ -1,0 +1,23 @@
+# Compiled Java artifacts
+*.class
+out/
+bin/
+build/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Temporary files
+*.tmp
+*.log
+~$*.docx
+~$*.pptx
+*.zip

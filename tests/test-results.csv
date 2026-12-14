@@ -1,0 +1,81 @@
+Test_ID,Category,Input,Operation,Expected_Result,PrefixSum_Actual,FenwickTree_Actual,SegmentTree_Actual,Status
+"TC-001","1. Empty Input","[]","SIZE()","0","0","0","0",PASS
+"TC-002","1. Empty Input","[]","RANGE_SUM(0, 0)","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException",PASS
+"TC-003","1. Empty Input","[]","POINT_UPDATE(0, 10)","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException",PASS
+"TC-004","2. Single-Element Input","[42]","RANGE_SUM(0, 0)","42","42","42","42",PASS
+"TC-005","2. Single-Element Input","[42]","POINT_UPDATE(0, -15)","[-15]","[-15]","[-15]","[-15]",PASS
+"TC-006","2. Single-Element Input","[-15]","RANGE_SUM(0, 0)","-15","-15","-15","-15",PASS
+"TC-007","2. Single-Element Input","[-15]","POINT_UPDATE(0, 0)","[0]","[0]","[0]","[0]",PASS
+"TC-008","2. Single-Element Input","[0]","RANGE_SUM(0, 0)","0","0","0","0",PASS
+"TC-009","Worked Example","[10, 20, 30, 40, 50]","RANGE_SUM(1, 3)","90","90","90","90",PASS
+"TC-010","Worked Example","[10, 20, 30, 40, 50]","POINT_UPDATE(2, 35)","[10, 20, 35, 40, 50]","[10, 20, 35, 40, 50]","[10, 20, 35, 40, 50]","[10, 20, 35, 40, 50]",PASS
+"TC-011","Worked Example","[10, 20, 35, 40, 50]","RANGE_SUM(1, 3)","95","95","95","95",PASS
+"TC-012","Worked Example","[10, 20, 35, 40, 50]","RANGE_SUM(0, 4)","155","155","155","155",PASS
+"TC-013","3. Full-Range Query","[12, 25, 7, 19, 33, 8]","RANGE_SUM(0, 5)","104","104","104","104",PASS
+"TC-014","5. First and Last Index","[12, 25, 7, 19, 33, 8]","RANGE_SUM(0, 0)","12","12","12","12",PASS
+"TC-015","5. First and Last Index","[12, 25, 7, 19, 33, 8]","RANGE_SUM(5, 5)","8","8","8","8",PASS
+"TC-016","5. First and Last Index","[12, 25, 7, 19, 33, 8]","RANGE_SUM(0, 1)","37","37","37","37",PASS
+"TC-017","5. First and Last Index","[12, 25, 7, 19, 33, 8]","RANGE_SUM(4, 5)","41","41","41","41",PASS
+"TC-018","4. Single-Element Query","[5, 15, 25, 35, 45]","RANGE_SUM(0, 0)","5","5","5","5",PASS
+"TC-019","4. Single-Element Query","[5, 15, 25, 35, 45]","RANGE_SUM(1, 1)","15","15","15","15",PASS
+"TC-020","4. Single-Element Query","[5, 15, 25, 35, 45]","RANGE_SUM(2, 2)","25","25","25","25",PASS
+"TC-021","4. Single-Element Query","[5, 15, 25, 35, 45]","RANGE_SUM(3, 3)","35","35","35","35",PASS
+"TC-022","4. Single-Element Query","[5, 15, 25, 35, 45]","RANGE_SUM(4, 4)","45","45","45","45",PASS
+"TC-023","6. Negative Readings","[-10, -25, 15, -5, 0, -40, 30]","RANGE_SUM(0, 6)","-35","-35","-35","-35",PASS
+"TC-024","6. Negative Readings","[-10, -25, 15, -5, 0, -40, 30]","RANGE_SUM(0, 3)","-25","-25","-25","-25",PASS
+"TC-025","6. Negative Readings","[-10, -25, 15, -5, 0, -40, 30]","RANGE_SUM(2, 5)","-30","-30","-30","-30",PASS
+"TC-026","6. Negative Readings","[-10, -25, 15, -5, 0, -40, 30]","POINT_UPDATE(2, -100)","[-10, -25, -100, -5, 0, -40, 30]","[-10, -25, -100, -5, 0, -40, 30]","[-10, -25, -100, -5, 0, -40, 30]","[-10, -25, -100, -5, 0, -40, 30]",PASS
+"TC-027","6. Negative Readings","[-10, -25, -100, -5, 0, -40, 30]","RANGE_SUM(0, 6)","-150","-150","-150","-150",PASS
+"TC-028","6. Negative Readings","[-10, -25, -100, -5, 0, -40, 30]","POINT_UPDATE(5, 50)","[-10, -25, -100, -5, 0, 50, 30]","[-10, -25, -100, -5, 0, 50, 30]","[-10, -25, -100, -5, 0, 50, 30]","[-10, -25, -100, -5, 0, 50, 30]",PASS
+"TC-029","6. Negative Readings","[-10, -25, -100, -5, 0, 50, 30]","RANGE_SUM(3, 6)","75","75","75","75",PASS
+"TC-030","7. Duplicate Values","[25, 25, 25, 25, 25, 25]","RANGE_SUM(0, 5)","150","150","150","150",PASS
+"TC-031","7. Duplicate Values","[25, 25, 25, 25, 25, 25]","RANGE_SUM(2, 4)","75","75","75","75",PASS
+"TC-032","7. Duplicate Values","[25, 25, 25, 25, 25, 25]","POINT_UPDATE(3, 25)","[25, 25, 25, 25, 25, 25]","[25, 25, 25, 25, 25, 25]","[25, 25, 25, 25, 25, 25]","[25, 25, 25, 25, 25, 25]",PASS
+"TC-033","7. Duplicate Values","[25, 25, 25, 25, 25, 25]","RANGE_SUM(0, 5)","150","150","150","150",PASS
+"TC-034","7. Duplicate Values","[25, 25, 25, 25, 25, 25]","POINT_UPDATE(3, 100)","[25, 25, 25, 100, 25, 25]","[25, 25, 25, 100, 25, 25]","[25, 25, 25, 100, 25, 25]","[25, 25, 25, 100, 25, 25]",PASS
+"TC-035","7. Duplicate Values","[25, 25, 25, 100, 25, 25]","RANGE_SUM(2, 4)","150","150","150","150",PASS
+"TC-036","8. Zero Values","[0, 0, 0, 0, 0]","RANGE_SUM(0, 4)","0","0","0","0",PASS
+"TC-037","8. Zero Values","[0, 0, 0, 0, 0]","RANGE_SUM(1, 3)","0","0","0","0",PASS
+"TC-038","8. Zero Values","[0, 0, 0, 0, 0]","POINT_UPDATE(2, 75)","[0, 0, 75, 0, 0]","[0, 0, 75, 0, 0]","[0, 0, 75, 0, 0]","[0, 0, 75, 0, 0]",PASS
+"TC-039","8. Zero Values","[0, 0, 75, 0, 0]","RANGE_SUM(0, 4)","75","75","75","75",PASS
+"TC-040","8. Zero Values","[0, 0, 75, 0, 0]","POINT_UPDATE(2, 0)","[0, 0, 0, 0, 0]","[0, 0, 0, 0, 0]","[0, 0, 0, 0, 0]","[0, 0, 0, 0, 0]",PASS
+"TC-041","8. Zero Values","[0, 0, 0, 0, 0]","RANGE_SUM(0, 4)","0","0","0","0",PASS
+"TC-042","9. Large Numerical Values","[3000000000, 4500000000, -1200000000, 9000000000, 2500000000]","RANGE_SUM(0, 4)","17800000000","17800000000","17800000000","17800000000",PASS
+"TC-043","9. Large Numerical Values","[3000000000, 4500000000, -1200000000, 9000000000, 2500000000]","RANGE_SUM(1, 3)","12300000000","12300000000","12300000000","12300000000",PASS
+"TC-044","9. Large Numerical Values","[3000000000, 4500000000, -1200000000, 9000000000, 2500000000]","POINT_UPDATE(2, 10000000000)","[3000000000, 4500000000, 10000000000, 9000000000, 2500000000]","[3000000000, 4500000000, 10000000000, 9000000000, 2500000000]","[3000000000, 4500000000, 10000000000, 9000000000, 2500000000]","[3000000000, 4500000000, 10000000000, 9000000000, 2500000000]",PASS
+"TC-045","9. Large Numerical Values","[3000000000, 4500000000, 10000000000, 9000000000, 2500000000]","RANGE_SUM(0, 4)","29000000000","29000000000","29000000000","29000000000",PASS
+"TC-046","9. Large Numerical Values","[3000000000, 4500000000, 10000000000, 9000000000, 2500000000]","POINT_UPDATE(0, -5000000000)","[-5000000000, 4500000000, 10000000000, 9000000000, 2500000000]","[-5000000000, 4500000000, 10000000000, 9000000000, 2500000000]","[-5000000000, 4500000000, 10000000000, 9000000000, 2500000000]","[-5000000000, 4500000000, 10000000000, 9000000000, 2500000000]",PASS
+"TC-047","9. Large Numerical Values","[-5000000000, 4500000000, 10000000000, 9000000000, 2500000000]","RANGE_SUM(0, 2)","9500000000","9500000000","9500000000","9500000000",PASS
+"TC-048","10. Repeated Updates","[100, 200, 300, 400, 500, 600]","POINT_UPDATE(2, 310)","[100, 200, 310, 400, 500, 600]","[100, 200, 310, 400, 500, 600]","[100, 200, 310, 400, 500, 600]","[100, 200, 310, 400, 500, 600]",PASS
+"TC-049","10. Repeated Updates","[100, 200, 310, 400, 500, 600]","POINT_UPDATE(2, 320)","[100, 200, 320, 400, 500, 600]","[100, 200, 320, 400, 500, 600]","[100, 200, 320, 400, 500, 600]","[100, 200, 320, 400, 500, 600]",PASS
+"TC-050","10. Repeated Updates","[100, 200, 320, 400, 500, 600]","POINT_UPDATE(2, -50)","[100, 200, -50, 400, 500, 600]","[100, 200, -50, 400, 500, 600]","[100, 200, -50, 400, 500, 600]","[100, 200, -50, 400, 500, 600]",PASS
+"TC-051","10. Repeated Updates","[100, 200, -50, 400, 500, 600]","POINT_UPDATE(2, 0)","[100, 200, 0, 400, 500, 600]","[100, 200, 0, 400, 500, 600]","[100, 200, 0, 400, 500, 600]","[100, 200, 0, 400, 500, 600]",PASS
+"TC-052","10. Repeated Updates","[100, 200, 0, 400, 500, 600]","RANGE_SUM(0, 5)","1800","1800","1800","1800",PASS
+"TC-053","10. Repeated Updates","[100, 200, 0, 400, 500, 600]","RANGE_SUM(2, 2)","0","0","0","0",PASS
+"TC-054","11. Boundary Updates","[100, 200, 300, 400, 500, 600]","POINT_UPDATE(0, 999)","[999, 200, 300, 400, 500, 600]","[999, 200, 300, 400, 500, 600]","[999, 200, 300, 400, 500, 600]","[999, 200, 300, 400, 500, 600]",PASS
+"TC-055","11. Boundary Updates","[999, 200, 300, 400, 500, 600]","RANGE_SUM(0, 5)","2999","2999","2999","2999",PASS
+"TC-056","11. Boundary Updates","[999, 200, 300, 400, 500, 600]","POINT_UPDATE(5, -999)","[999, 200, 300, 400, 500, -999]","[999, 200, 300, 400, 500, -999]","[999, 200, 300, 400, 500, -999]","[999, 200, 300, 400, 500, -999]",PASS
+"TC-057","11. Boundary Updates","[999, 200, 300, 400, 500, -999]","RANGE_SUM(0, 5)","1400","1400","1400","1400",PASS
+"TC-058","11. Boundary Updates","[999, 200, 300, 400, 500, -999]","RANGE_SUM(0, 0)","999","999","999","999",PASS
+"TC-059","11. Boundary Updates","[999, 200, 300, 400, 500, -999]","RANGE_SUM(5, 5)","-999","-999","-999","-999",PASS
+"TC-060","12. Multiple Queries After Updates","[14, 28, 3, 91, 42, 17, 64, 8]","POINT_UPDATE(0, 50)","[50, 28, 3, 91, 42, 17, 64, 8]","[50, 28, 3, 91, 42, 17, 64, 8]","[50, 28, 3, 91, 42, 17, 64, 8]","[50, 28, 3, 91, 42, 17, 64, 8]",PASS
+"TC-061","12. Multiple Queries After Updates","[50, 28, 3, 91, 42, 17, 64, 8]","POINT_UPDATE(4, -12)","[50, 28, 3, 91, -12, 17, 64, 8]","[50, 28, 3, 91, -12, 17, 64, 8]","[50, 28, 3, 91, -12, 17, 64, 8]","[50, 28, 3, 91, -12, 17, 64, 8]",PASS
+"TC-062","12. Multiple Queries After Updates","[50, 28, 3, 91, -12, 17, 64, 8]","POINT_UPDATE(7, 100)","[50, 28, 3, 91, -12, 17, 64, 100]","[50, 28, 3, 91, -12, 17, 64, 100]","[50, 28, 3, 91, -12, 17, 64, 100]","[50, 28, 3, 91, -12, 17, 64, 100]",PASS
+"TC-063","12. Multiple Queries After Updates","[50, 28, 3, 91, -12, 17, 64, 100]","RANGE_SUM(0, 7)","341","341","341","341",PASS
+"TC-064","12. Multiple Queries After Updates","[50, 28, 3, 91, -12, 17, 64, 100]","RANGE_SUM(0, 3)","172","172","172","172",PASS
+"TC-065","12. Multiple Queries After Updates","[50, 28, 3, 91, -12, 17, 64, 100]","RANGE_SUM(3, 6)","160","160","160","160",PASS
+"TC-066","12. Multiple Queries After Updates","[50, 28, 3, 91, -12, 17, 64, 100]","RANGE_SUM(4, 7)","169","169","169","169",PASS
+"TC-067","12. Multiple Queries After Updates","[50, 28, 3, 91, -12, 17, 64, 100]","RANGE_SUM(1, 5)","127","127","127","127",PASS
+"TC-068","13. Invalid Indices","[10, 20, 30, 40]","RANGE_SUM(-1, 2)","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException",PASS
+"TC-069","13. Invalid Indices","[10, 20, 30, 40]","RANGE_SUM(0, 4)","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException",PASS
+"TC-070","13. Invalid Indices","[10, 20, 30, 40]","RANGE_SUM(5, 6)","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException",PASS
+"TC-071","13. Invalid Indices","[10, 20, 30, 40]","POINT_UPDATE(-1, 99)","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException",PASS
+"TC-072","13. Invalid Indices","[10, 20, 30, 40]","POINT_UPDATE(4, 99)","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException","IndexOutOfBoundsException",PASS
+"TC-073","14. Invalid Ranges","[10, 20, 30, 40]","RANGE_SUM(3, 1)","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException",PASS
+"TC-074","14. Invalid Ranges","[10, 20, 30, 40]","RANGE_SUM(2, 0)","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException",PASS
+"TC-075","Null Input Validation","null","CONSTRUCT(null)","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException","IllegalArgumentException",PASS
+"TC-076","15. Randomized Sequences","seed=2026061; n=1","2000 random ops (1015 queries, 985 updates) + final full sum","0 mismatches (final=-27552)","final=-27552 (0 mismatches)","final=-27552 (0 mismatches)","final=-27552 (0 mismatches)",PASS
+"TC-077","15. Randomized Sequences","seed=2026061; n=2","2000 random ops (1022 queries, 978 updates) + final full sum","0 mismatches (final=64273)","final=64273 (0 mismatches)","final=64273 (0 mismatches)","final=64273 (0 mismatches)",PASS
+"TC-078","15. Randomized Sequences","seed=2026061; n=17","2000 random ops (1046 queries, 954 updates) + final full sum","0 mismatches (final=-3617)","final=-3617 (0 mismatches)","final=-3617 (0 mismatches)","final=-3617 (0 mismatches)",PASS
+"TC-079","15. Randomized Sequences","seed=2026061; n=128","2000 random ops (1019 queries, 981 updates) + final full sum","0 mismatches (final=-47436)","final=-47436 (0 mismatches)","final=-47436 (0 mismatches)","final=-47436 (0 mismatches)",PASS
+"TC-080","15. Randomized Sequences","seed=2026061; n=1000","2000 random ops (988 queries, 1012 updates) + final full sum","0 mismatches (final=-1362573)","final=-1362573 (0 mismatches)","final=-1362573 (0 mismatches)","final=-1362573 (0 mismatches)",PASS
